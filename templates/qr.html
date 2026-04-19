@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Yapa – Cashback</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="phone">
+
+    <div class="status-bar">
+      <span>12:29</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+
+    <div class="back-header">
+      <a href="{{ url_for('cashback_promo') }}" class="back-btn">←</a>
+      <span class="back-title">Tu QR Yapa</span>
+    </div>
+
+    <div class="qr-screen">
+
+      <div class="qr-store-info">
+        <div class="qr-store-logo">🏪</div>
+        <div>
+          <div class="qr-store-name">Tienda Don Pedro</div>
+          <div class="qr-store-sub">Campaña cashback activa</div>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <div class="qr-badge">
+          💰 {{ promo.porcentaje }}% de Cashback en cada compra
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <div class="qr-box-title">Escanea para pagar y ganar cashback</div>
+        <div id="qr-canvas" style="display:flex;justify-content:center"></div>
+        <div class="qr-box-sub">
+          Powered by <strong>DEUNA Yapa</strong><br>
+          Válido para pagos con cashback {{ promo.porcentaje }}%
+        </div>
+      </div>
+
+      <div class="cashback-pill">
+        ✅ Tus clientes ganan <strong>&nbsp;{{ promo.porcentaje }}%&nbsp;</strong> de vuelta en cada pago
+      </div>
+
+      <div class="promo-ejemplo" style="margin:0">
+        Compra de <strong>$5.00</strong> →
+        cliente recibe <strong style="color:#6C3FC7">
+          ${{ "%.2f"|format(5 * promo.porcentaje / 100) }}
+        </strong> de cashback en su wallet DEUNA
+      </div>
+
+      <a href="{{ url_for('cashback_promo') }}" class="share-btn" style="margin-top:12px">
+        🔄 Cambiar porcentaje
+      </a>
+      <a href="{{ url_for('index') }}" class="share-btn">
+        🏠 Volver al inicio
+      </a>
+
+    </div>
+
+    <div class="bottom-nav">
+      <a href="{{ url_for('index') }}" class="nav-item active">
+        <span class="nav-icon">🏠</span><span>Inicio</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">🖨</span><span>Mi Caja</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">☰</span><span>Menú</span>
+      </a>
+    </div>
+
+  </div>
+  <script>
+    new QRCode(document.getElementById("qr-canvas"), {
+      text: "deuna://pago?tienda=DonPedro&cashback={{ promo.porcentaje }}&yapa=true",
+      width: 200, height: 200,
+      colorDark: "#6C3FC7", colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>

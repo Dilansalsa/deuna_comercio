@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Promociona Cashback</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="phone">
+
+    <div class="status-bar">
+      <span>12:29</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+
+    <div class="back-header">
+      <a href="{{ url_for('index') }}" class="back-btn">←</a>
+      <span class="back-title">Promocionar Cashback</span>
+    </div>
+
+    <div class="promo-hero">
+      <div class="promo-hero-icon">💰</div>
+      <div class="promo-hero-title">Crea tu campaña de Cashback</div>
+      <div class="promo-hero-sub">Elige el porcentaje que devolverás a tus clientes en cada compra y genera tu QR Yapa</div>
+    </div>
+
+    <form method="POST" action="{{ url_for('cashback_promo') }}">
+      <div class="pct-selector">
+        <div class="pct-title">¿Qué % de cashback quieres ofrecer?</div>
+        <div class="pct-options">
+          {% for pct in [1, 2, 3, 4, 5] %}
+          <input class="pct-option" type="radio" name="porcentaje"
+                 id="pct{{ pct }}" value="{{ pct }}"
+                 {{ 'checked' if pct == 5 else '' }}
+                 onchange="actualizarEjemplo({{ pct }})" />
+          <label class="pct-label" for="pct{{ pct }}">{{ pct }}%</label>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="promo-ejemplo">
+        Cliente compra <strong>$5.00</strong> →
+        recibe <strong id="ej-cashback">$0.25</strong> de cashback
+        <br>
+        Tú vendes más por <strong id="ej-pct">5%</strong> de retorno
+      </div>
+
+      <button type="submit" class="gen-btn">⚡ Generar QR Yapa</button>
+    </form>
+
+    <div class="bottom-nav">
+      <a href="{{ url_for('index') }}" class="nav-item active">
+        <span class="nav-icon">🏠</span><span>Inicio</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">🖨</span><span>Mi Caja</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">☰</span><span>Menú</span>
+      </a>
+    </div>
+
+  </div>
+  <script>
+    function actualizarEjemplo(pct) {
+      document.getElementById('ej-cashback').textContent = '$' + (5 * pct / 100).toFixed(2);
+      document.getElementById('ej-pct').textContent = pct + '%';
+    }
+    const checked = document.querySelector('input[name="porcentaje"]:checked');
+    if (checked) actualizarEjemplo(parseInt(checked.value));
+  </script>
+</body>
+</html>

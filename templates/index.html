@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEUNA Negocios</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="phone">
+
+    <div class="status-bar">
+      <span>12:29</span>
+      <div class="status-icons">📶 🔋</div>
+    </div>
+
+    <div class="header">
+      <div class="header-left">
+        <div class="merchant-avatar">🏪</div>
+        <div>
+          <div class="merchant-name">Hola! Don Pedro</div>
+          <div class="merchant-sub">Tienda Don Pedro · Abarrotes</div>
+        </div>
+      </div>
+      <div class="header-icons">
+        <span>⊞</span>
+        <span>🔔</span>
+        <span>🎧</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <a href="#" class="tab">Cobrar</a>
+      <a href="#" class="tab active">Gestionar</a>
+    </div>
+
+    <div class="saldo-card">
+      <div class="saldo-label">Mi Saldo</div>
+      <div class="saldo-row">
+        <div class="saldo-amount">
+          <span>$</span>
+          <span>*****</span>
+          <span class="saldo-eye">👁</span>
+        </div>
+        <span class="saldo-arrow">›</span>
+      </div>
+    </div>
+
+    <div class="section-title">Accesos rápidos</div>
+    <div class="quick-grid">
+      <div class="qg-item">
+        <div class="qg-circle">⬇</div>
+        <div class="qg-label">Recargar saldo</div>
+      </div>
+      <div class="qg-item">
+        <div class="qg-circle">⬆</div>
+        <div class="qg-label">Transferir saldo</div>
+      </div>
+      <div class="qg-item">
+        <div class="qg-circle">$</div>
+        <div class="qg-label">Venta Manual</div>
+      </div>
+      <div class="qg-item">
+        <div class="qg-circle">✓</div>
+        <div class="qg-label">Verificar pago</div>
+      </div>
+    </div>
+
+    <div class="section-title">Novedades Deuna Negocios</div>
+    <div class="novedades-grid">
+
+      <div class="novedad-card">
+        <div><div class="novedad-title">Agrega vendedores a tu equipo</div></div>
+        <div class="novedad-logo"><span class="novedad-logo-txt">d!</span></div>
+      </div>
+
+      <div class="novedad-card">
+        <div><div class="novedad-title">Administra tus ventas con tu caja</div></div>
+        <div class="novedad-logo"><span class="novedad-logo-txt">d!</span></div>
+      </div>
+
+      <a href="{{ url_for('cashback_promo') }}" class="novedad-card highlight">
+        <div>
+          <div class="novedad-title">Promociona Cashback</div>
+          <div class="novedad-sub">Genera tu QR Yapa y atrae más clientes</div>
+        </div>
+        <div style="font-size:36px;margin-top:12px">💰</div>
+      </a>
+
+    </div>
+
+    <div class="bottom-nav">
+      <a href="{{ url_for('index') }}" class="nav-item active">
+        <span class="nav-icon">🏠</span><span>Inicio</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">🖨</span><span>Mi Caja</span>
+      </a>
+      <a href="#" class="nav-item">
+        <span class="nav-icon">☰</span><span>Menú</span>
+      </a>
+    </div>
+
+  </div>
+</body>
+</html>
